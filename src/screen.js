@@ -1,0 +1,43 @@
+// Character-grid drawing and the LCD frame. No game logic lives here.
+import { IW, IH } from "./config.js";
+
+export const grid = () => Array.from({ length: IH }, () => Array(IW).fill(" "));
+
+export function put(g, str, x, y) {
+  if (y < 0 || y >= IH) return;
+  for (let i = 0; i < str.length; i++) {
+    const cx = x + i;
+    if (cx >= 0 && cx < IW) g[y][cx] = str[i];
+  }
+}
+
+export const center = (g, str, y, x0 = 0, w = IW) => put(g, str, x0 + Math.floor((w - str.length) / 2), y);
+
+// Draw a w x h boolean cell field using half blocks: two cells per text row,
+// one char per cell, so cells come out roughly square.
+export function halfBlocks(g, isOn, w, h, x0 = 0, y0 = 0) {
+  for (let r = 0; r < h; r += 2)
+    for (let c = 0; c < w; c++) {
+      const top = isOn(c, r);
+      const bot = r + 1 < h && isOn(c, r + 1);
+      put(g, top && bot ? "█" : top ? "▀" : bot ? "▄" : " ", x0 + c, y0 + (r >> 1));
+    }
+}
+
+// ---------- LCD frame ----------
+const LCD = "\x1b[48;5;108m\x1b[38;5;22m";
+const DIM = "\x1b[38;5;65m";
+const RESET = "\x1b[0m";
+const FOOT_W = IW + 1; // footer text never wider than the box
+
+export function frame(g, footer, statusLine) {
+  const dim = (s) => `${DIM} ${s.slice(0, FOOT_W)}${RESET}`;
+  const lines = [
+    `${DIM}┌${"─".repeat(IW)}┐${RESET}`,
+    ...g.map((row) => `${DIM}│${RESET}${LCD}${row.join("")}${RESET}${DIM}│${RESET}`),
+    `${DIM}└${"─".repeat(IW)}┘${RESET}`,
+    ...footer.map(dim),
+    dim(statusLine),
+  ];
+  return "\x1b[H" + lines.join("\x1b[K\n") + "\x1b[K";
+}
