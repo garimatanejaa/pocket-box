@@ -14,6 +14,14 @@ Also shows what your coding agent is doing, so you can play while it works. Zero
 
 then type `/pocket-box:box`.
 
+**In Codex**: the same plugin works there too:
+
+    codex plugin marketplace add garimatanejaa/pocket-box
+    codex plugin add pocket-box@pocket-box
+
+Then in Codex run `/hooks` once and trust pocket-box's hooks (Codex asks you to approve every new hook),
+and type `$` and pick `pocket-box:box`, or just ask "open pocket-box". The box then shows `codex: working…`.
+
 **In any terminal:**
 
     brew install garimatanejaa/tap/pocket-box    # macOS / Linux
@@ -50,15 +58,15 @@ After installing the plugin (see Install), type `/pocket-box:box` in Claude Code
 The plugin also installs the status hooks below for you. No `box hooks` merging needed, and no brew/npm install
 either (it only needs Node). Outside Claude Code, `box open` does the same split.
 
-## See Claude working (bottom line of the box)
+## See your agent working (bottom line of the box)
 
-Already on if you use the plugin. Otherwise:
+Already on if you use the plugin (Claude Code or Codex). Otherwise:
 
-    box hooks             # prints a hooks block; merge it into ~/.claude/settings.json
+    box hooks             # Claude Code: merge into ~/.claude/settings.json
+    box hooks codex       # Codex: merge into ~/.codex/hooks.json, then trust them with /hooks
 
-It shows `claude: working 2:41 > Bash`, then rings the bell and flashes "claude is DONE" when
-Claude stops. Any tool can drive it: `box hook working` / `box hook idle` (Codex's `notify` setting
-can call `box hook idle`).
+It shows `claude: working 2:41 > Bash` (or `codex: …`), then rings the bell and flashes "claude is DONE"
+when the agent stops. Any other tool can drive it with `box hook working <name>` / `box hook idle <name>`.
 
 ## Code layout
 

@@ -15,15 +15,28 @@ export function readAgent(file = AGENT_FILE, now = Date.now()) {
   }
 }
 
-export function writeAgent(state, tool, file = AGENT_FILE, now = Date.now()) {
+export function writeAgent(state, tool, agent = "claude", file = AGENT_FILE, now = Date.now()) {
   const prev = readAgent(file, now);
   const working = state === "working";
   const since = working && prev.state === "working" ? prev.since : now;
-  fs.writeFileSync(file, JSON.stringify({ state, since, ts: now, tool: working ? tool : "" }));
+  fs.writeFileSync(file, JSON.stringify({ state, since, ts: now, tool: working ? tool : "", agent }));
 }
 
-export const hooksConfig = () => {
-  const cmd = (s) => [{ hooks: [{ type: "command", command: `box hook ${s}` }] }];
+// Which agent fired the hook. Claude Code and Codex share one hooks.json format
+// (and the same plugin), so tell them apart by what each one passes along.
+export const AGENTS = ["claude", "codex"];
+export function detectAgent(explicit, payload = {}, env = process.env) {
+  if (AGENTS.includes(explicit)) return explicit;
+  const transcript = String(payload.transcript_path || "");
+  if (transcript.includes("/.codex/")) return "codex";
+  if (transcript.includes("/.claude/")) return "claude";
+  if (env.PLUGIN_ROOT) return "codex"; // Codex sets it for plugin hooks; Claude Code only sets CLAUDE_PLUGIN_ROOT
+  return "claude";
+}
+
+// Same shape works in ~/.claude/settings.json and ~/.codex/hooks.json.
+export const hooksConfig = (agent = "") => {
+  const cmd = (s) => [{ hooks: [{ type: "command", command: `box hook ${s}${agent ? " " + agent : ""}` }] }];
   return { hooks: { UserPromptSubmit: cmd("working"), PreToolUse: cmd("working"), Stop: cmd("idle") } };
 };
 
@@ -42,14 +55,15 @@ export function createAgentWatcher(read = readAgent) {
       return finished;
     },
     line(now = Date.now()) {
-      if (flash > 0) return "* claude is DONE - your turn! *";
+      const who = agent.agent || "claude";
+      if (flash > 0) return `* ${who} is DONE - your turn! *`;
       if (agent.state === "working") {
         const s = Math.floor((now - agent.since) / 1000);
         const clock = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
-        return `claude: working ${clock}${agent.tool ? " > " + agent.tool : ""}`;
+        return `${who}: working ${clock}${agent.tool ? " > " + agent.tool : ""}`;
       }
-      if (agent.state === "idle") return "claude: idle";
-      return "claude: no hook (run: box hooks)";
+      if (agent.state === "idle") return `${who}: idle`;
+      return "agent: no hook (run: box hooks)";
     },
   };
 }

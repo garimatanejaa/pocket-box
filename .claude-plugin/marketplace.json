@@ -1,12 +1,14 @@
 {
   "name": "pocket-box",
   "description": "pocket-box: tiny terminal games to play while Claude works",
-  "owner": { "name": "Garima Taneja" },
+  "owner": {
+    "name": "Garima Taneja"
+  },
   "plugins": [
     {
       "name": "pocket-box",
       "source": "./",
-      "description": "/pocket-box:box opens games + pets beside Claude Code; the box shows when Claude is working or done."
+      "description": "pocket-box:box opens games + pets beside Claude Code or Codex; the box shows when your agent is working or done."
     }
   ]
 }

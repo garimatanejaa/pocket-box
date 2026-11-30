@@ -1,6 +1,6 @@
 {
   "name": "pocket-box",
-  "description": "Tiny Nokia-style games and pets in a pane beside Claude Code, plus a status line that shows when Claude is working or done.",
+  "description": "Tiny Nokia-style games and pets in a pane beside Claude Code or Codex, plus a status line that shows when your agent is working or done.",
   "author": {
     "name": "Garima Taneja"
   },
