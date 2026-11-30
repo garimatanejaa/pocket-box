@@ -37,7 +37,8 @@
     "start": "node bin/box.js",
     "test": "node --test",
     "release": "npm test && npm version",
-    "version": "node scripts/sync-plugin-version.js && git add .claude-plugin/plugin.json"
+    "version": "node scripts/sync-plugin-version.js && git add .claude-plugin/plugin.json",
+    "preview": "node scripts/make-preview.js > /dev/null"
   },
   "engines": {
     "node": ">=18"

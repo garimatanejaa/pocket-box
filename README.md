@@ -3,7 +3,18 @@
 Tiny Nokia-style games + pets you feed with the coins you win, in a small terminal pane (~36x16).
 Also shows what your coding agent is doing, so you can play while it works. Zero dependencies.
 
+![pocket-box: pets on the home screen, and Tetris, with Claude's status on the bottom line](https://raw.githubusercontent.com/garimatanejaa/pocket-box/main/assets/preview.svg)
+
 ## Install
+
+**In Claude Code**: plays in a pane beside Claude, and the box shows when Claude is working or done:
+
+    /plugin marketplace add garimatanejaa/pocket-box
+    /plugin install pocket-box@pocket-box
+
+then type `/pocket-box:box`.
+
+**In any terminal:**
 
     brew install garimatanejaa/tap/pocket-box    # macOS / Linux
     npm install -g pocket-box                     # anywhere with Node 18+
@@ -34,10 +45,7 @@ Chess: you are White. No castling or en passant; pawns promote to queens.
 
 ## Inside Claude Code: `/pocket-box:box`
 
-    /plugin marketplace add garimatanejaa/pocket-box
-    /plugin install pocket-box@pocket-box
-
-Then type `/pocket-box:box` in Claude Code. It opens the box in a pane beside Claude
+After installing the plugin (see Install), type `/pocket-box:box` in Claude Code. It opens the box in a pane beside Claude
 (tmux, iTerm2, WezTerm and kitty split; elsewhere on macOS it opens a small Terminal window).
 The plugin also installs the status hooks below for you. No `box hooks` merging needed, and no brew/npm install
 either (it only needs Node). Outside Claude Code, `box open` does the same split.
@@ -66,6 +74,7 @@ can call `box hook idle`).
     src/screen.js         grid drawing + LCD frame
     src/keys.js           key parsing and meaning (dirOf, isConfirm, moveCursor…)
     src/config.js         sizes, paths, economy numbers
+    scripts/make-preview.js  renders assets/preview.svg from the real game screens (npm run preview)
     src/open.js           `box open`: split a pane in tmux / iTerm2 / WezTerm / kitty / Terminal
     .claude-plugin/       Claude Code plugin + marketplace manifests (this repo is both)
     skills/box/SKILL.md   the /pocket-box:box command
