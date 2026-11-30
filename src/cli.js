@@ -8,6 +8,7 @@ const HELP = `pocket-box ${pkg.version} - tiny terminal games + pets to play whi
 
 usage:
   box                    play
+  box open               open box in a pane beside this terminal (tmux, iTerm2, WezTerm, kitty, Terminal)
   box hooks              print Claude Code hooks to merge into ~/.claude/settings.json
   box hook working|idle  report agent status (called by those hooks)
   box --version | --help`;
@@ -47,6 +48,7 @@ function hooks() {
 export async function runCli([cmd, arg]) {
   if (cmd === "hook") return hook(arg);
   if (cmd === "hooks") return hooks();
+  if (cmd === "open") return (await import("./open.js")).openCli();
   if (cmd === "-v" || cmd === "--version") return console.log(pkg.version);
   if (cmd === "-h" || cmd === "--help" || cmd === "help") return console.log(HELP);
   const { startApp } = await import("./app.js");

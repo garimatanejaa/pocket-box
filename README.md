@@ -32,7 +32,19 @@ Pet screen: `1`-`9` play a game · `g` game list with high scores · `f` feed (1
 
 Chess: you are White. No castling or en passant; pawns promote to queens.
 
+## Inside Claude Code: `/pocket-box:box`
+
+    /plugin marketplace add garimatanejaa/pocket-box
+    /plugin install pocket-box@pocket-box
+
+Then type `/pocket-box:box` in Claude Code. It opens the box in a pane beside Claude
+(tmux, iTerm2, WezTerm and kitty split; elsewhere on macOS it opens a small Terminal window).
+The plugin also installs the status hooks below for you. No `box hooks` merging needed, and no brew/npm install
+either (it only needs Node). Outside Claude Code, `box open` does the same split.
+
 ## See Claude working (bottom line of the box)
+
+Already on if you use the plugin. Otherwise:
 
     box hooks             # prints a hooks block; merge it into ~/.claude/settings.json
 
@@ -54,6 +66,10 @@ can call `box hook idle`).
     src/screen.js         grid drawing + LCD frame
     src/keys.js           key parsing and meaning (dirOf, isConfirm, moveCursor…)
     src/config.js         sizes, paths, economy numbers
+    src/open.js           `box open`: split a pane in tmux / iTerm2 / WezTerm / kitty / Terminal
+    .claude-plugin/       Claude Code plugin + marketplace manifests (this repo is both)
+    skills/box/SKILL.md   the /pocket-box:box command
+    hooks/hooks.json      Claude Code hooks shipped with the plugin
 
 ### Adding a game
 

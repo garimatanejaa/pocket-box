@@ -1,0 +1,17 @@
+{
+  "name": "pocket-box",
+  "description": "Tiny Nokia-style games and pets in a pane beside Claude Code, plus a status line that shows when Claude is working or done.",
+  "author": {
+    "name": "Garima Taneja"
+  },
+  "homepage": "https://github.com/garimatanejaa/pocket-box",
+  "repository": "https://github.com/garimatanejaa/pocket-box",
+  "license": "MIT",
+  "keywords": [
+    "games",
+    "terminal",
+    "fun",
+    "status"
+  ],
+  "version": "0.2.0"
+}

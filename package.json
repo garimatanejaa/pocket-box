@@ -2,19 +2,44 @@
   "name": "pocket-box",
   "version": "0.2.0",
   "description": "Tiny Nokia-style terminal games and feedable pets to play while your coding agent works.",
-  "keywords": ["terminal", "games", "cli", "tui", "snake", "tetris", "2048", "minesweeper", "claude-code", "pets"],
+  "keywords": [
+    "terminal",
+    "games",
+    "cli",
+    "tui",
+    "snake",
+    "tetris",
+    "2048",
+    "minesweeper",
+    "claude-code",
+    "pets"
+  ],
   "author": "Garima Taneja",
   "license": "MIT",
   "homepage": "https://github.com/garimatanejaa/pocket-box#readme",
-  "repository": { "type": "git", "url": "git+https://github.com/garimatanejaa/pocket-box.git" },
-  "bugs": { "url": "https://github.com/garimatanejaa/pocket-box/issues" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/garimatanejaa/pocket-box.git"
+  },
+  "bugs": {
+    "url": "https://github.com/garimatanejaa/pocket-box/issues"
+  },
   "type": "module",
-  "bin": { "pocket-box": "bin/box.js", "box": "bin/box.js" },
-  "files": ["bin", "src"],
+  "bin": {
+    "pocket-box": "bin/box.js",
+    "box": "bin/box.js"
+  },
+  "files": [
+    "bin",
+    "src"
+  ],
   "scripts": {
     "start": "node bin/box.js",
     "test": "node --test",
-    "release": "npm test && npm version"
+    "release": "npm test && npm version",
+    "version": "node scripts/sync-plugin-version.js && git add .claude-plugin/plugin.json"
   },
-  "engines": { "node": ">=18" }
+  "engines": {
+    "node": ">=18"
+  }
 }

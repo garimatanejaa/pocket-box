@@ -8,7 +8,8 @@ so one tag push updates both.
     npm run release -- patch      # or minor / major: runs tests, bumps version, commits, tags
     git push --follow-tags        # .github/workflows/release.yml does the rest
 
-The workflow tests, publishes to npm (trusted publishing, no token), rewrites
+`npm version` also copies the version into `.claude-plugin/plugin.json`, so Claude Code users
+get the update too. The workflow tests, publishes to npm (trusted publishing, no token), rewrites
 `Formula/pocket-box.rb` in `garimatanejaa/homebrew-tap`, and creates a GitHub release.
 
 ## One-time setup
