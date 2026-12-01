@@ -8,7 +8,7 @@ const HELP = `pocket-box ${pkg.version} - tiny terminal games + pets to play whi
 
 usage:
   box                    play
-  box open               open box in a pane beside this terminal (tmux, iTerm2, WezTerm, kitty, Terminal)
+  box open               open box in a pane beside this terminal (tmux, cmux, iTerm2, WezTerm, kitty, Terminal)
   box hooks              print Claude Code hooks to merge into ~/.claude/settings.json
   box hooks codex        print Codex hooks to merge into ~/.codex/hooks.json
   box hook               report agent status (called by those hooks; reads the hook JSON on stdin)

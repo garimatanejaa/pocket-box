@@ -7,6 +7,7 @@ export const IH = 10; // LCD inner height (rows)
 
 export const SAVE_FILE = path.join(os.homedir(), ".pocket-box.json");
 export const AGENT_DIR = path.join(os.homedir(), ".pocket-box", "agents"); // one status file per agent session
+export const PID_FILE = path.join(os.homedir(), ".pocket-box", "box.pid"); // one running box at a time
 export const LEGACY_AGENT_FILE = path.join(os.homedir(), ".pocket-box-agent.json"); // <= 0.2.x single status file
 
 // Coins paid out by games with a win/draw/loss outcome.
