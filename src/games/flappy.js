@@ -50,7 +50,8 @@ function create() {
   g.render = (grid) => {
     for (const p of pipes)
       for (let r = 0; r < IH; r++) if (r < p.gap || r >= p.gap + GAP) put(grid, "█".repeat(PIPE_W), p.x, r);
-    put(grid, g.over ? "x" : vy < 0 ? "^" : "@", BIRD_X, Math.round(y));
+    // Body "o" sits on BIRD_X (the hitbox); wings flick up while rising.
+    put(grid, g.over ? "xo<" : vy < 0 ? "^o>" : "=o>", BIRD_X - 1, Math.round(y));
     if (!started) center(grid, "press up to flap", IH - 2);
   };
   g.status = () => `FLAPPY  score ${g.score}`;

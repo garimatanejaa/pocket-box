@@ -7,6 +7,14 @@ import { START, isWhite, legalMoves, applyMove, inCheck, bestMove, square } from
 
 const LEVELS = [1, 3];
 
+// Outline glyphs for White (you), filled for Black. U+FE0E asks for text, not emoji,
+// so every piece stays one cell wide (♟ has an emoji form in some fonts).
+const TEXT = "\uFE0E";
+const GLYPH = Object.fromEntries(
+  [..."KQRBNPkqrbnp"].map((p, i) => [p, String.fromCodePoint(0x2654 + i) + TEXT])
+);
+const SHADE = "░"; // dark squares
+
 function create() {
   const g = { score: 0, over: false, ms: 120 };
   let board = START.slice();
@@ -75,12 +83,15 @@ function create() {
       for (let c = 0; c < 8; c++) {
         const i = r * 8 + c;
         const p = board[i];
-        let ch = p === "." ? ((r + c) % 2 ? "." : " ") : p;
-        let [l, rt] = [" ", " "];
-        if (targets.includes(i)) ([l, rt] = ["(", ")"]), p === "." && (ch = "*");
+        const bg = (r + c) % 2 ? SHADE : " ";
+        let mid = p === "." ? bg : GLYPH[p];
+        let [l, rt] = [bg, bg];
+        if (targets.includes(i)) ([l, rt] = ["(", ")"]), p === "." && (mid = "*");
         if (i === sel) [l, rt] = ["<", ">"];
         if (i === c0) [l, rt] = ["[", "]"];
-        put(grid, l + ch + rt, 2 + c * 3, r);
+        const x = 2 + c * 3;
+        // One grid cell per square column: a glyph + U+FE0E is one cell, so set cells directly.
+        [grid[r][x], grid[r][x + 1], grid[r][x + 2]] = [l, mid, rt];
       }
     }
     put(grid, [..."abcdefgh"].map((x) => ` ${x} `).join(""), 2, 8);

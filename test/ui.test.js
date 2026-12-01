@@ -11,7 +11,8 @@ import { migrate } from "../src/store.js";
 import { GAMES } from "../src/games/index.js";
 
 const FOOT_MAX = IW + 1;
-const strip = (s) => s.replace(/\x1b\[[0-9;?]*[A-Za-z]/g, "");
+// What the terminal shows: no escapes, and U+FE0E (text-style selector) takes no cell.
+const strip = (s) => s.replace(/\x1b\[[0-9;?]*[A-Za-z]/g, "").replace(/\uFE0E/g, "");
 const byId = (id) => GAMES.find((g) => g.id === id);
 
 const fakeStore = (state = migrate({})) => {
@@ -103,4 +104,22 @@ test("session records play time, not paused time, and agent time", () => {
   assert.equal(store.banks.length, 1);
   assert.equal(store.banks[0].ms, 8000);
   assert.equal(store.banks[0].agentMs, 5000);
+});
+
+test("only one box at a time", async () => {
+  const fs = await import("node:fs");
+  const os = await import("node:os");
+  const path = await import("node:path");
+  const { runningPid, claim, release } = await import("../src/instance.js");
+  const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "pb-")), "box.pid");
+  assert.equal(runningPid(file), 0, "no pid file");
+  claim(file, process.ppid); // a live process that isn't us
+  assert.equal(runningPid(file), process.ppid);
+  claim(file);
+  assert.equal(runningPid(file), 0, "our own pid doesn't block us");
+  fs.writeFileSync(file, "999999999");
+  assert.equal(runningPid(file), 0, "dead pid is stale");
+  claim(file);
+  release(file);
+  assert.equal(fs.existsSync(file), false);
 });

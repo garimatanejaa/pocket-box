@@ -10,6 +10,7 @@ import { createMenu } from "./scenes/menu.js";
 import { createStats } from "./scenes/stats.js";
 import { parseKeys, CTRL_C } from "./keys.js";
 import { GAMES } from "./games/index.js";
+import { runningPid, claim, release } from "./instance.js";
 
 const BELL = "\x07";
 
@@ -18,6 +19,12 @@ export function startApp({ stdin = process.stdin, stdout = process.stdout } = {}
     console.error("pocket-box needs an interactive terminal.");
     process.exit(1);
   }
+  const other = runningPid();
+  if (other) {
+    console.error(`pocket-box is already running (pid ${other}). Quit that one first.`);
+    process.exit(1);
+  }
+  claim();
 
   const store = createStore();
   if (!store.state.pets.length) store.state.pets.push(newPet([]));
@@ -40,6 +47,7 @@ export function startApp({ stdin = process.stdin, stdout = process.stdout } = {}
   const quit = () => {
     engine.stop();
     store.save();
+    release();
     stdout.write("\x1b[?25h\x1b[?1049l");
     stdin.setRawMode(false);
     process.exit(0);
@@ -62,6 +70,7 @@ export function startApp({ stdin = process.stdin, stdout = process.stdout } = {}
     }
   });
   process.on("SIGTERM", quit);
+  process.on("SIGHUP", () => (store.save(), release(), process.exit(0))); // pane closed: keep the coins
 
   setInterval(() => {
     const act = alertActions(agent.poll(), store.state.settings);

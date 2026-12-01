@@ -62,7 +62,8 @@ Chess: you are White. No castling or en passant; pawns promote to queens.
 ## Inside Claude Code: `/pocket-box:box`
 
 After installing the plugin (see Install), type `/pocket-box:box` in Claude Code. It opens the box in a pane beside Claude
-(tmux, iTerm2, WezTerm and kitty split; elsewhere on macOS it opens a small Terminal window).
+(tmux, cmux, iTerm2, WezTerm and kitty split; elsewhere on macOS it opens a small Terminal window).
+Only one box runs at a time: `box open` again just tells you it is already open.
 The plugin also installs the status hooks below for you. No `box hooks` merging needed, and no brew/npm install
 either (it only needs Node). Outside Claude Code, `box open` does the same split.
 
@@ -116,7 +117,8 @@ on stdin to keep several apart). Older `box hook working` / `box hook idle` conf
     src/keys.js           key parsing and meaning (dirOf, isConfirm, moveCursor…)
     src/config.js         sizes, paths, economy numbers
     scripts/make-preview.js  renders assets/preview.svg from the real game screens (npm run preview)
-    src/open.js           `box open`: split a pane in tmux / iTerm2 / WezTerm / kitty / Terminal
+    src/open.js           `box open`: split a pane in tmux / cmux / iTerm2 / WezTerm / kitty / Terminal
+    src/instance.js       one running box at a time (pid file)
     .claude-plugin/       Claude Code plugin + marketplace manifests (this repo is both)
     skills/box/SKILL.md   the /pocket-box:box command
     hooks/hooks.json      hooks shipped with the plugin (Claude Code and Codex)

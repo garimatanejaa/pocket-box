@@ -1,9 +1,10 @@
-// `box open`: start pocket-box in a pane beside the current terminal.
+// `box open`: start pocket-box in a pane beside the current terminal (unless one is already running).
 // Each strategy says whether it applies to this terminal and how to launch.
 // Returns immediately; the game runs in the new pane, not in this process.
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { IW, IH } from "./config.js";
+import { runningPid } from "./instance.js";
 
 const COLS = IW + 4; // box + border + margin
 const ROWS = IH + 6; // box + border + footer + status line
@@ -23,6 +24,12 @@ const STRATEGIES = [
     name: "tmux",
     applies: () => env.TMUX,
     launch: () => run("tmux", ["split-window", "-h", "-l", String(COLS), ...argv]),
+  },
+  {
+    // cmux (Ghostty-based, TERM_PROGRAM=ghostty): split the surface the agent runs in.
+    name: "cmux",
+    applies: () => env.CMUX_SURFACE_ID,
+    launch: () => run(env.CMUX_BUNDLED_CLI_PATH || "cmux", ["new-split", "right", "--surface", env.CMUX_SURFACE_ID, "--command", shellCmd]),
   },
   {
     name: "WezTerm",
@@ -68,6 +75,8 @@ export function openPane() {
 }
 
 export function openCli() {
+  const pid = runningPid();
+  if (pid) return console.log(`pocket-box is already open (pid ${pid}); switch to its pane.`);
   const r = openPane();
   console.log(
     r.ok
