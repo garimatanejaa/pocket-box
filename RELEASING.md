@@ -2,7 +2,9 @@
 
 npm is the single source of truth:
 
-- **npm**: `release.yml` here publishes on every `v*` tag (trusted publishing, no token).
+- **npm**: `release.yml` runs on every push to `main`. When `package.json` has a version npm doesn't have yet,
+  it tests, publishes (trusted publishing, no token) and creates the `v<version>` tag + GitHub release.
+  Any other push to main releases nothing.
 - **Homebrew**: `garimatanejaa/homebrew-tap` checks npm hourly and points its formula at the new tarball
   (its own `bump.yml`, using only its own GITHUB_TOKEN). Run it now with `gh workflow run bump -R garimatanejaa/homebrew-tap`.
 - **Claude Code plugin**: installs straight from this repo's `main`. `npm version` copies the version into
@@ -10,8 +12,8 @@ npm is the single source of truth:
 
 ## Every release
 
-    npm run release -- patch      # or minor / major: tests, bumps version, commits, tags
-    git push --follow-tags
+    npm run release -- patch      # or minor / major: tests, bumps version (+ plugin.json), commits, tags
+    git push --follow-tags        # pushing main is what releases; the tag push is harmless
 
 ## One-time setup (already done for v0.2.0 unless noted)
 
