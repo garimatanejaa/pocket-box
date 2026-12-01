@@ -4,13 +4,14 @@ import { dirOf, digitOf, isBack, isConfirm } from "../keys.js";
 import { clamp } from "../util.js";
 import { IW } from "../config.js";
 
-export function createMenu({ store, games, play, back }) {
+export function createMenu({ store, games, play, back, openStats }) {
   let sel = 0;
   return {
     ms: 1000,
     tick() {},
     key(k) {
       if (isBack(k)) return back();
+      if (k === "t") return openStats();
       const i = digitOf(k);
       if (games[i]) return play(games[i]);
       if (isConfirm(k)) return play(games[sel]);
@@ -28,6 +29,6 @@ export function createMenu({ store, games, play, back }) {
       });
       return g;
     },
-    footer: () => ["up/down pick  enter play", "1-9 quick play  q back to pets"],
+    footer: () => ["up/down pick  enter play", "1-9 play  t stats  q back"],
   };
 }

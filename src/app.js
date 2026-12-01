@@ -1,13 +1,17 @@
 // Composition root: wires store, engine, scenes and the terminal together.
 import { createStore } from "./store.js";
 import { newPet, decay } from "./pets.js";
-import { createAgentWatcher } from "./agent.js";
+import { createAgentWatcher, alertActions } from "./agent.js";
+import { newAccrual, accrue, agentToast } from "./rewards.js";
 import { createEngine } from "./engine.js";
 import { createSession } from "./session.js";
 import { createHub } from "./scenes/hub.js";
 import { createMenu } from "./scenes/menu.js";
+import { createStats } from "./scenes/stats.js";
 import { parseKeys, CTRL_C } from "./keys.js";
 import { GAMES } from "./games/index.js";
+
+const BELL = "\x07";
 
 export function startApp({ stdin = process.stdin, stdout = process.stdout } = {}) {
   if (!stdin.isTTY || !stdout.isTTY) {
@@ -21,7 +25,17 @@ export function startApp({ stdin = process.stdin, stdout = process.stdout } = {}
   store.save();
 
   const agent = createAgentWatcher();
-  const engine = createEngine({ write: (s) => stdout.write(s), statusLine: () => agent.line() });
+  const engine = createEngine({ write: (s) => stdout.write(s), statusLines: () => agent.lines() });
+
+  // Agent coins pile up here until the pet screen shows them.
+  let accrual = newAccrual(Date.now());
+  let unseen = { coins: 0, agent: "" };
+  const takeToast = () => {
+    if (!unseen.coins) return "";
+    const msg = agentToast(unseen.coins, unseen.agent);
+    unseen = { coins: 0, agent: "" };
+    return msg;
+  };
 
   const quit = () => {
     engine.stop();
@@ -30,10 +44,11 @@ export function startApp({ stdin = process.stdin, stdout = process.stdout } = {}
     stdin.setRawMode(false);
     process.exit(0);
   };
-  const toHub = () => engine.go(createHub({ store, games: GAMES, play, openMenu, quit }));
-  const openMenu = () => engine.go(createMenu({ store, games: GAMES, play, back: toHub }));
+  const toHub = () => engine.go(createHub({ store, games: GAMES, play, openMenu, openStats, quit, takeToast }));
+  const openMenu = () => engine.go(createMenu({ store, games: GAMES, play, back: toHub, openStats: () => openStats(openMenu) }));
+  const openStats = (back = toHub) => engine.go(createStats({ store, games: GAMES, back }));
   function play(def) {
-    engine.go(createSession(def, { store, onExit: toHub, onRestart: () => play(def) }));
+    engine.go(createSession(def, { store, onExit: toHub, onRestart: () => play(def), agentBusy: () => agent.working() !== null }));
   }
 
   stdout.write("\x1b[?1049h\x1b[?25l\x1b[2J");
@@ -49,7 +64,17 @@ export function startApp({ stdin = process.stdin, stdout = process.stdout } = {}
   process.on("SIGTERM", quit);
 
   setInterval(() => {
-    if (agent.poll()) stdout.write("\x07"); // bell when the agent finishes
+    const act = alertActions(agent.poll(), store.state.settings);
+    if (act.bell) stdout.write(BELL);
+    if (act.pause) engine.pause(); // never auto-unpause: the player does that
+
+    const who = agent.working();
+    const r = accrue(accrual, who !== null, Date.now());
+    accrual = r.acc;
+    if (r.coins) {
+      store.earnAgent(r.coins);
+      unseen = { coins: unseen.coins + r.coins, agent: who };
+    }
     engine.draw();
   }, 1000);
 

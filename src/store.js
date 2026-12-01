@@ -1,15 +1,42 @@
-// Persistent save data: coins, high scores, pets. Knows nothing about games.
+// Persistent save data: coins, high scores, pets, stats, settings. Knows nothing about games.
 import fs from "node:fs";
 import { SAVE_FILE, PETS } from "./config.js";
 
-const defaults = () => ({ coins: PETS.startCoins, high: {}, pets: [] });
+// v1 (<= 0.2.x): { coins, high, pets }. v2 adds stats + settings.
+export const SCHEMA = 2;
+
+const defaults = () => ({
+  v: SCHEMA,
+  coins: PETS.startCoins,
+  high: {},
+  pets: [],
+  stats: { games: {}, totals: { playMs: 0, agentPlayMs: 0, gameCoins: 0, agentCoins: 0 } },
+  settings: { autoPause: true, bell: true },
+});
+const newGameStats = () => ({ plays: 0, ms: 0, coins: 0 });
+
+// Any older (or partly broken) save -> current schema. Unknown fields are kept.
+export function migrate(s) {
+  const d = defaults();
+  if (!s || typeof s !== "object") return d;
+  return {
+    ...d,
+    ...s,
+    v: SCHEMA,
+    high: { ...(s.high || {}) },
+    pets: Array.isArray(s.pets) ? s.pets : [],
+    stats: { games: { ...(s.stats?.games || {}) }, totals: { ...d.stats.totals, ...(s.stats?.totals || {}) } },
+    settings: { ...d.settings, ...(s.settings || {}) },
+  };
+}
 
 export function createStore(file = SAVE_FILE) {
-  let state = defaults();
+  let raw = null;
   try {
-    const s = JSON.parse(fs.readFileSync(file, "utf8"));
-    state = { ...state, ...s, high: { ...(s.high || {}) }, pets: Array.isArray(s.pets) ? s.pets : [] };
+    raw = JSON.parse(fs.readFileSync(file, "utf8"));
   } catch {}
+  const state = migrate(raw);
+  const { totals } = state.stats;
 
   return {
     state,
@@ -19,10 +46,29 @@ export function createStore(file = SAVE_FILE) {
       } catch {}
     },
     high: (id) => state.high[id] || 0,
-    // Pay out a finished (or abandoned) game.
-    bank(id, score, coins) {
-      state.coins += Math.max(0, coins);
+    gameStats: (id) => ({ ...newGameStats(), ...state.stats.games[id] }),
+    // Pay out a finished (or abandoned) game and record its stats.
+    bank(id, score, coins, { ms = 0, agentMs = 0 } = {}) {
+      const paid = Math.max(0, coins);
+      state.coins += paid;
       if (score > (state.high[id] || 0)) state.high[id] = score;
+      const g = (state.stats.games[id] = this.gameStats(id));
+      g.plays++;
+      g.ms += ms;
+      g.coins += paid;
+      totals.playMs += ms;
+      totals.agentPlayMs += agentMs;
+      totals.gameCoins += paid;
+      this.save();
+    },
+    // Coins earned while an agent worked.
+    earnAgent(coins) {
+      state.coins += coins;
+      totals.agentCoins += coins;
+      this.save();
+    },
+    toggle(setting) {
+      state.settings[setting] = !state.settings[setting];
       this.save();
     },
   };

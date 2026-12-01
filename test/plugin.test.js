@@ -6,7 +6,7 @@ import { hooksConfig } from "../src/agent.js";
 
 const read = (f) => JSON.parse(fs.readFileSync(new URL(`../${f}`, import.meta.url), "utf8"));
 const commandsByEvent = (hooks) =>
-  Object.fromEntries(Object.entries(hooks).map(([ev, groups]) => [ev, groups.flatMap((g) => g.hooks.map((h) => h.command.split(" hook ")[1]))]));
+  Object.fromEntries(Object.entries(hooks).map(([ev, groups]) => [ev, groups.flatMap((g) => g.hooks.map((h) => h.command.replace(/^.* hook\b/, "hook")))]));
 
 test("plugin version matches package.json", () => {
   assert.equal(read(".claude-plugin/plugin.json").version, read("package.json").version);

@@ -1,0 +1,106 @@
+// Screens fit the box; sessions pause and time themselves.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { IW, IH } from "../src/config.js";
+import { frame } from "../src/screen.js";
+import { createSession } from "../src/session.js";
+import { createStats } from "../src/scenes/stats.js";
+import { createHub } from "../src/scenes/hub.js";
+import { createMenu } from "../src/scenes/menu.js";
+import { migrate } from "../src/store.js";
+import { GAMES } from "../src/games/index.js";
+
+const FOOT_MAX = IW + 1;
+const strip = (s) => s.replace(/\x1b\[[0-9;?]*[A-Za-z]/g, "");
+const byId = (id) => GAMES.find((g) => g.id === id);
+
+const fakeStore = (state = migrate({})) => {
+  const banks = [];
+  return {
+    state, banks, save() {}, high: () => 99999, toggle: (k) => (state.settings[k] = !state.settings[k]),
+    gameStats: () => ({ plays: 999, ms: 100 * 3600000, coins: 99999 }),
+    bank: (id, score, coins, t) => banks.push({ id, score, coins, ...t }),
+  };
+};
+
+function assertFits(scene) {
+  const g = scene.render();
+  assert.equal(g.length, IH);
+  for (const row of g) assert.equal(row.length, IW);
+  for (const line of scene.footer()) assert.ok(line.length <= FOOT_MAX, `footer too wide: "${line}"`);
+  const screen = strip(frame(g, scene.footer(), ["x".repeat(40), "y".repeat(40)])).split("\n");
+  assert.ok(screen.length <= 16, `${screen.length} rows`);
+  for (const l of screen) assert.ok(l.length <= 36, `too wide: "${l}"`);
+}
+
+test("whole UI fits 36x16 with two status lines", () => {
+  const store = fakeStore();
+  store.state.stats.totals = { playMs: 999 * 3600000, agentPlayMs: 99 * 3600000, gameCoins: 99999, agentCoins: 9999 };
+  const noop = () => {};
+  assertFits(createHub({ store, games: GAMES, play: noop, openMenu: noop, openStats: noop, quit: noop }));
+  assertFits(createMenu({ store, games: GAMES, play: noop, back: noop, openStats: noop }));
+  const stats = createStats({ store, games: GAMES, back: noop });
+  for (let i = 0; i < 10; i++) {
+    assertFits(stats);
+    stats.key("\x1b[B");
+  }
+  for (const def of GAMES) assertFits(createSession(def, { store, onExit: noop, onRestart: noop }));
+});
+
+test("stats screen toggles settings and scrolls", () => {
+  const store = fakeStore();
+  const stats = createStats({ store, games: GAMES, back: () => {} });
+  const text = () => stats.render().map((r) => r.join("")).join("\n");
+  assert.match(text(), /auto-pause on {2}b bell on/);
+  stats.key("a");
+  stats.key("b");
+  assert.match(text(), /auto-pause off {2}b bell off/);
+  assert.match(text(), /Snake/);
+  for (let i = 0; i < 9; i++) stats.key("\x1b[B");
+  assert.doesNotMatch(text(), /Snake/);
+  assert.match(text(), /Flappy/);
+});
+
+test("hub and menu open stats with t; hub shows the agent-coin toast", () => {
+  let opened = 0;
+  const open = () => opened++;
+  const noop = () => {};
+  let toast = "+6 coins while claude coded";
+  const hub = createHub({ store: fakeStore(), games: GAMES, play: noop, openMenu: noop, openStats: open, quit: noop, takeToast: () => [toast, (toast = "")][0] });
+  hub.key("t");
+  createMenu({ store: fakeStore(), games: GAMES, play: noop, back: noop, openStats: open }).key("t");
+  assert.equal(opened, 2);
+  hub.tick();
+  assert.match(hub.render()[9].join(""), /\+6 coins while claude coded/);
+});
+
+test("needs-you pause: pausable games pause and stay paused; turn-based games don't", () => {
+  let t = 0;
+  const store = fakeStore();
+  const s = createSession(byId("snake"), { store, onExit() {}, onRestart() {}, clock: () => t });
+  assert.equal(s.pause(), true);
+  assert.equal(s.paused, true);
+  assert.match(s.render().map((r) => r.join("")).join(""), /PAUSED/);
+  s.tick();
+  assert.equal(s.paused, true, "never unpauses by itself");
+  assert.equal(createSession(byId("chess"), { store, onExit() {}, onRestart() {} }).pause(), false);
+});
+
+test("session records play time, not paused time, and agent time", () => {
+  let t = 0;
+  let agent = true;
+  const store = fakeStore();
+  const s = createSession(byId("tetris"), { store, onExit() {}, onRestart() {}, clock: () => t, agentBusy: () => agent });
+  for (let i = 0; i < 10; i++) (t += 500), s.tick(); // 5 s playing with the agent working
+  agent = false;
+  for (let i = 0; i < 4; i++) (t += 500), s.tick(); // 2 s alone
+  s.pause();
+  t += 60000; // a minute paused
+  s.tick();
+  s.key("p");
+  t += 1000;
+  s.key("q");
+  assert.equal(store.banks.length, 1);
+  assert.equal(store.banks[0].ms, 8000);
+  assert.equal(store.banks[0].agentMs, 5000);
+});

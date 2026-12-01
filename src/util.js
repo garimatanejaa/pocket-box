@@ -25,3 +25,12 @@ export function neighbors(x, y, w, h) {
     }
   return out;
 }
+
+// Short duration: 45s, 12m, 3h05.
+export function fmtDur(ms) {
+  const s = Math.floor(Math.max(0, ms) / 1000);
+  if (s < 60) return `${s}s`;
+  const m = Math.floor(s / 60);
+  if (m < 60) return `${m}m`;
+  return `${Math.floor(m / 60)}h${String(m % 60).padStart(2, "0")}`;
+}

@@ -4,13 +4,14 @@
 //   key(k)    handle one key
 //   render()  -> character grid
 //   footer()  -> [line1, line2]
+//   pause()?  pause from outside (optional)
 import { frame } from "./screen.js";
 
-export function createEngine({ write, statusLine }) {
+export function createEngine({ write, statusLines }) {
   let scene = null;
   let timer = null;
 
-  const draw = () => scene && write(frame(scene.render(), scene.footer(), statusLine()));
+  const draw = () => scene && write(frame(scene.render(), scene.footer(), statusLines()));
   const schedule = () => {
     timer = setTimeout(() => {
       scene.tick();
@@ -31,6 +32,7 @@ export function createEngine({ write, statusLine }) {
       scene.key(k);
       draw();
     },
+    pause: () => scene?.pause?.(),
     stop: () => clearTimeout(timer),
   };
 }
