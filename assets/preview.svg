@@ -3,73 +3,131 @@
 <g font-family="SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="16" xml:space="preserve">
 <rect x="33" y="38" width="330" height="220" rx="4" fill="none" stroke="#4f6b4f" stroke-width="2"/>
 <rect x="38" y="48" width="320" height="200" fill="#87af87"/>
-<text x="38" y="63" fill="#0b4d0b" textLength="320" lengthAdjust="spacingAndGlyphs">~ POCKET BOX ~          coins 42</text>
-<text x="38" y="103" fill="#0b4d0b" textLength="320" lengthAdjust="spacingAndGlyphs">  */\_/\*      @ @              </text>
-<text x="38" y="123" fill="#0b4d0b" textLength="320" lengthAdjust="spacingAndGlyphs">   (^.^)      (o.o)      (^.^)  </text>
-<text x="38" y="143" fill="#0b4d0b" textLength="320" lengthAdjust="spacingAndGlyphs">   &gt; ^ &lt;       /_\              </text>
-<text x="38" y="183" fill="#0b4d0b" textLength="320" lengthAdjust="spacingAndGlyphs">   Mochi       Pip       Bean   </text>
-<text x="38" y="203" fill="#0b4d0b" textLength="320" lengthAdjust="spacingAndGlyphs">[#######-] [####----] [######--]</text>
-<text x="38" y="223" fill="#0b4d0b" textLength="320" lengthAdjust="spacingAndGlyphs">                ▲               </text>
-<text x="28" y="276" fill="#7d9c7d" textLength="320" lengthAdjust="spacingAndGlyphs"> 1-9 play g games t stats q quit</text>
-<text x="28" y="296" fill="#7d9c7d" textLength="340" lengthAdjust="spacingAndGlyphs"> f feed(1c)  n adopt(15c)  &lt;/&gt; pet</text>
-<text x="28" y="316" fill="#7d9c7d" textLength="280" lengthAdjust="spacingAndGlyphs"> claude: working 1:42 &gt; Bash</text>
+<text x="38" y="63" fill="#0b4d0b" textLength="10" lengthAdjust="spacingAndGlyphs">~</text>
+<text x="58" y="63" fill="#0b4d0b" textLength="60" lengthAdjust="spacingAndGlyphs">POCKET</text>
+<text x="128" y="63" fill="#0b4d0b" textLength="30" lengthAdjust="spacingAndGlyphs">BOX</text>
+<text x="168" y="63" fill="#0b4d0b" textLength="10" lengthAdjust="spacingAndGlyphs">~</text>
+<text x="278" y="63" fill="#0b4d0b" textLength="50" lengthAdjust="spacingAndGlyphs">coins</text>
+<text x="338" y="63" fill="#0b4d0b" textLength="20" lengthAdjust="spacingAndGlyphs">42</text>
+<text x="58" y="103" fill="#0b4d0b" textLength="70" lengthAdjust="spacingAndGlyphs">*/\_/\*</text>
+<text x="188" y="103" fill="#0b4d0b" textLength="10" lengthAdjust="spacingAndGlyphs">@</text>
+<text x="208" y="103" fill="#0b4d0b" textLength="10" lengthAdjust="spacingAndGlyphs">@</text>
+<text x="68" y="123" fill="#0b4d0b" textLength="50" lengthAdjust="spacingAndGlyphs">(^.^)</text>
+<text x="178" y="123" fill="#0b4d0b" textLength="50" lengthAdjust="spacingAndGlyphs">(o.o)</text>
+<text x="288" y="123" fill="#0b4d0b" textLength="50" lengthAdjust="spacingAndGlyphs">(^.^)</text>
+<text x="68" y="143" fill="#0b4d0b" textLength="10" lengthAdjust="spacingAndGlyphs">&gt;</text>
+<text x="88" y="143" fill="#0b4d0b" textLength="10" lengthAdjust="spacingAndGlyphs">^</text>
+<text x="108" y="143" fill="#0b4d0b" textLength="10" lengthAdjust="spacingAndGlyphs">&lt;</text>
+<text x="188" y="143" fill="#0b4d0b" textLength="30" lengthAdjust="spacingAndGlyphs">/_\</text>
+<text x="68" y="183" fill="#0b4d0b" textLength="50" lengthAdjust="spacingAndGlyphs">Mochi</text>
+<text x="188" y="183" fill="#0b4d0b" textLength="30" lengthAdjust="spacingAndGlyphs">Pip</text>
+<text x="288" y="183" fill="#0b4d0b" textLength="40" lengthAdjust="spacingAndGlyphs">Bean</text>
+<text x="38" y="203" fill="#0b4d0b" textLength="100" lengthAdjust="spacingAndGlyphs">[#######-]</text>
+<text x="148" y="203" fill="#0b4d0b" textLength="100" lengthAdjust="spacingAndGlyphs">[####----]</text>
+<text x="258" y="203" fill="#0b4d0b" textLength="100" lengthAdjust="spacingAndGlyphs">[######--]</text>
+<text x="198" y="223" fill="#0b4d0b" textLength="10" lengthAdjust="spacingAndGlyphs">▲</text>
+<text x="38" y="276" fill="#7d9c7d" textLength="30" lengthAdjust="spacingAndGlyphs">1-9</text>
+<text x="78" y="276" fill="#7d9c7d" textLength="40" lengthAdjust="spacingAndGlyphs">play</text>
+<text x="128" y="276" fill="#7d9c7d" textLength="10" lengthAdjust="spacingAndGlyphs">g</text>
+<text x="148" y="276" fill="#7d9c7d" textLength="50" lengthAdjust="spacingAndGlyphs">games</text>
+<text x="208" y="276" fill="#7d9c7d" textLength="10" lengthAdjust="spacingAndGlyphs">t</text>
+<text x="228" y="276" fill="#7d9c7d" textLength="50" lengthAdjust="spacingAndGlyphs">stats</text>
+<text x="288" y="276" fill="#7d9c7d" textLength="10" lengthAdjust="spacingAndGlyphs">q</text>
+<text x="308" y="276" fill="#7d9c7d" textLength="40" lengthAdjust="spacingAndGlyphs">quit</text>
+<text x="38" y="296" fill="#7d9c7d" textLength="10" lengthAdjust="spacingAndGlyphs">f</text>
+<text x="58" y="296" fill="#7d9c7d" textLength="80" lengthAdjust="spacingAndGlyphs">feed(1c)</text>
+<text x="158" y="296" fill="#7d9c7d" textLength="10" lengthAdjust="spacingAndGlyphs">n</text>
+<text x="178" y="296" fill="#7d9c7d" textLength="100" lengthAdjust="spacingAndGlyphs">adopt(15c)</text>
+<text x="298" y="296" fill="#7d9c7d" textLength="30" lengthAdjust="spacingAndGlyphs">&lt;/&gt;</text>
+<text x="338" y="296" fill="#7d9c7d" textLength="30" lengthAdjust="spacingAndGlyphs">pet</text>
+<text x="38" y="316" fill="#7d9c7d" textLength="70" lengthAdjust="spacingAndGlyphs">claude:</text>
+<text x="118" y="316" fill="#7d9c7d" textLength="70" lengthAdjust="spacingAndGlyphs">working</text>
+<text x="198" y="316" fill="#7d9c7d" textLength="40" lengthAdjust="spacingAndGlyphs">1:42</text>
+<text x="248" y="316" fill="#7d9c7d" textLength="10" lengthAdjust="spacingAndGlyphs">&gt;</text>
+<text x="268" y="316" fill="#7d9c7d" textLength="40" lengthAdjust="spacingAndGlyphs">Bash</text>
 <rect x="417" y="38" width="330" height="220" rx="4" fill="none" stroke="#4f6b4f" stroke-width="2"/>
 <rect x="422" y="48" width="320" height="200" fill="#87af87"/>
 <rect x="436.2" y="48" width="1.6" height="20" fill="#0b4d0b"/>
 <rect x="482" y="48" width="10" height="20" fill="#0b4d0b"/>
 <rect x="546.2" y="48" width="1.6" height="20" fill="#0b4d0b"/>
-<text x="422" y="63" fill="#0b4d0b" textLength="320" lengthAdjust="spacingAndGlyphs">              NEXT              </text>
+<text x="562" y="63" fill="#0b4d0b" textLength="40" lengthAdjust="spacingAndGlyphs">NEXT</text>
 <rect x="436.2" y="68" width="1.6" height="20" fill="#0b4d0b"/>
 <rect x="482" y="68" width="10" height="20" fill="#0b4d0b"/>
 <rect x="546.2" y="68" width="1.6" height="20" fill="#0b4d0b"/>
+<rect x="562" y="78" width="10" height="10" fill="#0b4d0b"/>
 <rect x="572" y="68" width="10" height="20" fill="#0b4d0b"/>
-<rect x="582" y="68" width="10" height="20" fill="#0b4d0b"/>
+<rect x="582" y="68" width="10" height="10" fill="#0b4d0b"/>
 <rect x="436.2" y="88" width="1.6" height="20" fill="#0b4d0b"/>
 <rect x="546.2" y="88" width="1.6" height="20" fill="#0b4d0b"/>
 <rect x="436.2" y="108" width="1.6" height="20" fill="#0b4d0b"/>
 <rect x="546.2" y="108" width="1.6" height="20" fill="#0b4d0b"/>
-<text x="422" y="123" fill="#0b4d0b" textLength="320" lengthAdjust="spacingAndGlyphs">              LINES 2           </text>
+<text x="562" y="123" fill="#0b4d0b" textLength="50" lengthAdjust="spacingAndGlyphs">LINES</text>
+<text x="622" y="123" fill="#0b4d0b" textLength="10" lengthAdjust="spacingAndGlyphs">1</text>
 <rect x="436.2" y="128" width="1.6" height="20" fill="#0b4d0b"/>
 <rect x="546.2" y="128" width="1.6" height="20" fill="#0b4d0b"/>
-<text x="422" y="143" fill="#0b4d0b" textLength="320" lengthAdjust="spacingAndGlyphs">              LEVEL 1           </text>
+<text x="562" y="143" fill="#0b4d0b" textLength="50" lengthAdjust="spacingAndGlyphs">LEVEL</text>
+<text x="622" y="143" fill="#0b4d0b" textLength="10" lengthAdjust="spacingAndGlyphs">1</text>
 <rect x="436.2" y="148" width="1.6" height="20" fill="#0b4d0b"/>
-<rect x="462" y="148" width="10" height="10" fill="#0b4d0b"/>
-<rect x="472" y="148" width="10" height="20" fill="#0b4d0b"/>
-<rect x="482" y="158" width="10" height="10" fill="#0b4d0b"/>
 <rect x="546.2" y="148" width="1.6" height="20" fill="#0b4d0b"/>
 <rect x="436.2" y="168" width="1.6" height="20" fill="#0b4d0b"/>
-<rect x="472" y="168" width="10" height="20" fill="#0b4d0b"/>
+<rect x="442" y="168" width="10" height="10" fill="#0b4d0b"/>
+<rect x="452" y="168" width="10" height="20" fill="#0b4d0b"/>
+<rect x="462" y="168" width="10" height="10" fill="#0b4d0b"/>
+<rect x="472" y="168" width="10" height="10" fill="#0b4d0b"/>
 <rect x="492" y="178" width="10" height="10" fill="#0b4d0b"/>
+<rect x="502" y="168" width="10" height="20" fill="#0b4d0b"/>
+<rect x="512" y="168" width="10" height="20" fill="#0b4d0b"/>
+<rect x="532" y="168" width="10" height="20" fill="#0b4d0b"/>
 <rect x="546.2" y="168" width="1.6" height="20" fill="#0b4d0b"/>
-<text x="422" y="183" fill="#0b4d0b" textLength="320" lengthAdjust="spacingAndGlyphs">              SCORE             </text>
+<text x="562" y="183" fill="#0b4d0b" textLength="50" lengthAdjust="spacingAndGlyphs">SCORE</text>
 <rect x="436.2" y="188" width="1.6" height="20" fill="#0b4d0b"/>
+<rect x="442" y="188" width="10" height="10" fill="#0b4d0b"/>
+<rect x="452" y="188" width="10" height="20" fill="#0b4d0b"/>
+<rect x="462" y="198" width="10" height="10" fill="#0b4d0b"/>
 <rect x="472" y="188" width="10" height="20" fill="#0b4d0b"/>
-<rect x="492" y="188" width="10" height="20" fill="#0b4d0b"/>
-<rect x="502" y="198" width="10" height="10" fill="#0b4d0b"/>
+<rect x="482" y="188" width="10" height="10" fill="#0b4d0b"/>
+<rect x="492" y="188" width="10" height="10" fill="#0b4d0b"/>
+<rect x="502" y="188" width="10" height="10" fill="#0b4d0b"/>
+<rect x="512" y="188" width="10" height="20" fill="#0b4d0b"/>
+<rect x="522" y="188" width="10" height="20" fill="#0b4d0b"/>
+<rect x="532" y="188" width="10" height="10" fill="#0b4d0b"/>
 <rect x="546.2" y="188" width="1.6" height="20" fill="#0b4d0b"/>
-<text x="422" y="203" fill="#0b4d0b" textLength="320" lengthAdjust="spacingAndGlyphs">              626               </text>
+<text x="562" y="203" fill="#0b4d0b" textLength="30" lengthAdjust="spacingAndGlyphs">500</text>
 <rect x="436.2" y="208" width="1.6" height="20" fill="#0b4d0b"/>
-<rect x="442" y="218" width="10" height="10" fill="#0b4d0b"/>
-<rect x="472" y="208" width="10" height="10" fill="#0b4d0b"/>
+<rect x="452" y="208" width="10" height="20" fill="#0b4d0b"/>
+<rect x="462" y="208" width="10" height="10" fill="#0b4d0b"/>
 <rect x="482" y="208" width="10" height="20" fill="#0b4d0b"/>
-<rect x="492" y="208" width="10" height="20" fill="#0b4d0b"/>
-<rect x="502" y="218" width="10" height="10" fill="#0b4d0b"/>
-<rect x="512" y="208" width="10" height="20" fill="#0b4d0b"/>
+<rect x="492" y="218" width="10" height="10" fill="#0b4d0b"/>
 <rect x="522" y="208" width="10" height="20" fill="#0b4d0b"/>
 <rect x="532" y="208" width="10" height="20" fill="#0b4d0b"/>
 <rect x="546.2" y="208" width="1.6" height="20" fill="#0b4d0b"/>
 <rect x="436.2" y="228" width="1.6" height="20" fill="#0b4d0b"/>
-<rect x="442" y="228" width="10" height="20" fill="#0b4d0b"/>
-<rect x="452" y="228" width="10" height="10" fill="#0b4d0b"/>
-<rect x="462" y="228" width="10" height="10" fill="#0b4d0b"/>
-<rect x="472" y="228" width="10" height="20" fill="#0b4d0b"/>
-<rect x="482" y="228" width="10" height="10" fill="#0b4d0b"/>
-<rect x="502" y="228" width="10" height="10" fill="#0b4d0b"/>
+<rect x="442" y="228" width="10" height="10" fill="#0b4d0b"/>
+<rect x="452" y="228" width="10" height="20" fill="#0b4d0b"/>
+<rect x="462" y="238" width="10" height="10" fill="#0b4d0b"/>
+<rect x="482" y="228" width="10" height="20" fill="#0b4d0b"/>
 <rect x="512" y="228" width="10" height="10" fill="#0b4d0b"/>
-<rect x="522" y="228" width="10" height="20" fill="#0b4d0b"/>
+<rect x="522" y="228" width="10" height="10" fill="#0b4d0b"/>
+<rect x="532" y="228" width="10" height="20" fill="#0b4d0b"/>
 <rect x="546.2" y="228" width="1.6" height="20" fill="#0b4d0b"/>
-<text x="412" y="276" fill="#7d9c7d" textLength="330" lengthAdjust="spacingAndGlyphs"> TETRIS  lines 2          HI 1200</text>
-<text x="412" y="296" fill="#7d9c7d" textLength="330" lengthAdjust="spacingAndGlyphs"> &lt;&gt; move ^ turn v drop spc slam p</text>
-<text x="412" y="316" fill="#7d9c7d" textLength="280" lengthAdjust="spacingAndGlyphs"> claude: working 1:42 &gt; Bash</text>
+<text x="422" y="276" fill="#7d9c7d" textLength="60" lengthAdjust="spacingAndGlyphs">TETRIS</text>
+<text x="502" y="276" fill="#7d9c7d" textLength="50" lengthAdjust="spacingAndGlyphs">lines</text>
+<text x="562" y="276" fill="#7d9c7d" textLength="10" lengthAdjust="spacingAndGlyphs">1</text>
+<text x="672" y="276" fill="#7d9c7d" textLength="20" lengthAdjust="spacingAndGlyphs">HI</text>
+<text x="702" y="276" fill="#7d9c7d" textLength="40" lengthAdjust="spacingAndGlyphs">1200</text>
+<text x="422" y="296" fill="#7d9c7d" textLength="20" lengthAdjust="spacingAndGlyphs">&lt;&gt;</text>
+<text x="452" y="296" fill="#7d9c7d" textLength="40" lengthAdjust="spacingAndGlyphs">move</text>
+<text x="502" y="296" fill="#7d9c7d" textLength="10" lengthAdjust="spacingAndGlyphs">^</text>
+<text x="522" y="296" fill="#7d9c7d" textLength="40" lengthAdjust="spacingAndGlyphs">turn</text>
+<text x="572" y="296" fill="#7d9c7d" textLength="10" lengthAdjust="spacingAndGlyphs">v</text>
+<text x="592" y="296" fill="#7d9c7d" textLength="40" lengthAdjust="spacingAndGlyphs">drop</text>
+<text x="642" y="296" fill="#7d9c7d" textLength="30" lengthAdjust="spacingAndGlyphs">spc</text>
+<text x="682" y="296" fill="#7d9c7d" textLength="40" lengthAdjust="spacingAndGlyphs">slam</text>
+<text x="732" y="296" fill="#7d9c7d" textLength="10" lengthAdjust="spacingAndGlyphs">p</text>
+<text x="422" y="316" fill="#7d9c7d" textLength="70" lengthAdjust="spacingAndGlyphs">claude:</text>
+<text x="502" y="316" fill="#7d9c7d" textLength="70" lengthAdjust="spacingAndGlyphs">working</text>
+<text x="582" y="316" fill="#7d9c7d" textLength="40" lengthAdjust="spacingAndGlyphs">1:42</text>
+<text x="632" y="316" fill="#7d9c7d" textLength="10" lengthAdjust="spacingAndGlyphs">&gt;</text>
+<text x="652" y="316" fill="#7d9c7d" textLength="40" lengthAdjust="spacingAndGlyphs">Bash</text>
 </g>
 </svg>
