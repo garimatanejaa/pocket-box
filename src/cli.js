@@ -1,6 +1,6 @@
-// Command-line entry: `box`, `box open`, `box hooks [codex]`, `box hook working|idle [agent]`.
+// Command-line entry: `box`, `box open`, `box hooks [codex]`, `box hook [state] [agent]`.
 import fs from "node:fs";
-import { writeAgent, hooksConfig, detectAgent } from "./agent.js";
+import { recordHook, readSession, hooksConfig, detectAgent, stateFor, STATES, AGENTS } from "./agent.js";
 
 const pkg = JSON.parse(fs.readFileSync(new URL("../package.json", import.meta.url), "utf8"));
 
@@ -11,9 +11,15 @@ usage:
   box open               open box in a pane beside this terminal (tmux, iTerm2, WezTerm, kitty, Terminal)
   box hooks              print Claude Code hooks to merge into ~/.claude/settings.json
   box hooks codex        print Codex hooks to merge into ~/.codex/hooks.json
-  box hook working|idle  report agent status (called by those hooks)
+  box hook               report agent status (called by those hooks; reads the hook JSON on stdin)
+  box hook working|needs|idle [claude|codex]
+                         set the status by hand (any tool can drive the box this way)
+  box --version | --help
 (skip the hooks if you installed the Claude Code / Codex plugin: it brings them)
-  box --version | --help`;
+
+status: hooks UserPromptSubmit, PreToolUse, PostToolUse -> working; PermissionRequest or an
+AskUserQuestion tool -> needs you (bell + auto-pause); Stop -> done; SessionEnd -> gone.
+Each agent session is tracked separately in ~/.pocket-box/agents/.`;
 
 const STDIN_WAIT_MS = 300; // hooks must never hang the agent
 
@@ -29,13 +35,22 @@ function readStdin(maxMs) {
   });
 }
 
-async function hook(arg, agentArg) {
-  const state = arg === "idle" ? "idle" : "working";
-  let payload = {};
+// Called by Claude Code / Codex hooks. Rules: print nothing to stdout (it could be
+// read as a decision, and Codex rejects plain text from Stop hooks), never decide a
+// permission, always exit 0, and finish fast.
+async function hook(args) {
   try {
-    payload = JSON.parse(await readStdin(STDIN_WAIT_MS));
+    let payload = {};
+    try {
+      payload = JSON.parse(await readStdin(STDIN_WAIT_MS)) || {};
+    } catch {}
+    // Old manual configs pass the state (`box hook working`); new ones let the event decide.
+    const state = args.find((a) => STATES.includes(a)) || stateFor(payload, readSession(payload.session_id));
+    if (state) {
+      const agent = detectAgent(args.find((a) => AGENTS.includes(a)), payload);
+      recordHook({ state, tool: String(payload.tool_name || ""), agent, session: payload.session_id });
+    }
   } catch {}
-  writeAgent(state, payload.tool_name || "", detectAgent(agentArg, payload));
   process.exit(0);
 }
 
@@ -51,8 +66,8 @@ function hooks(target = "claude") {
   process.exit(0);
 }
 
-export async function runCli([cmd, arg, arg2]) {
-  if (cmd === "hook") return hook(arg, arg2);
+export async function runCli([cmd, arg, ...rest]) {
+  if (cmd === "hook") return hook([arg, ...rest].filter(Boolean));
   if (cmd === "hooks") return hooks(arg);
   if (cmd === "open") return (await import("./open.js")).openCli();
   if (cmd === "-v" || cmd === "--version") return console.log(pkg.version);

@@ -9,7 +9,8 @@ const SLOT_W = 11;
 const MSG_TICKS = 6;
 const SAVE_EVERY = 20;
 
-export function createHub({ store, games, play, openMenu, quit }) {
+// takeToast(): a pending message from outside (agent coins), or "".
+export function createHub({ store, games, play, openMenu, openStats, quit, takeToast = () => "" }) {
   const { state } = store;
   let sel = 0;
   let tick = 0;
@@ -20,6 +21,7 @@ export function createHub({ store, games, play, openMenu, quit }) {
   const actions = {
     q: quit,
     g: openMenu,
+    t: () => openStats(),
     f: () => say(feed(state, sel)),
     n: () => {
       const before = state.pets.length;
@@ -34,6 +36,8 @@ export function createHub({ store, games, play, openMenu, quit }) {
       tick++;
       decay(state.pets);
       if (msgT > 0 && --msgT === 0) msg = "";
+      const toast = takeToast();
+      if (toast) say(toast);
       if (tick % SAVE_EVERY === 0) store.save();
     },
     key(k) {
@@ -64,6 +68,6 @@ export function createHub({ store, games, play, openMenu, quit }) {
       if (msg) center(g, msg, 9);
       return g;
     },
-    footer: () => [`1-${games.length} play  g games  f feed(${PETS.feedCost}c)`, `n adopt(${PETS.adoptCost}c)  </> pet  q quit`],
+    footer: () => [`1-${games.length} play g games t stats q quit`, `f feed(${PETS.feedCost}c)  n adopt(${PETS.adoptCost}c)  </> pet`],
   };
 }

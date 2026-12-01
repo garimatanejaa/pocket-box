@@ -29,15 +29,16 @@ const LCD = "\x1b[48;5;108m\x1b[38;5;22m";
 const DIM = "\x1b[38;5;65m";
 const RESET = "\x1b[0m";
 const FOOT_W = IW + 1; // footer text never wider than the box
+export const STATUS_ROWS = 2; // agent status lines under the footer: 12 + 2 + 2 = 16 rows in all
 
-export function frame(g, footer, statusLine) {
+export function frame(g, footer, status = []) {
   const dim = (s) => `${DIM} ${s.slice(0, FOOT_W)}${RESET}`;
   const lines = [
     `${DIM}┌${"─".repeat(IW)}┐${RESET}`,
     ...g.map((row) => `${DIM}│${RESET}${LCD}${row.join("")}${RESET}${DIM}│${RESET}`),
     `${DIM}└${"─".repeat(IW)}┘${RESET}`,
     ...footer.map(dim),
-    dim(statusLine),
+    ...Array.from({ length: STATUS_ROWS }, (_, i) => dim(status[i] || "")), // fixed height: no stale lines left behind
   ];
   return "\x1b[H" + lines.join("\x1b[K\n") + "\x1b[K";
 }
