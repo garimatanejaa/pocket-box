@@ -11,7 +11,7 @@ const defaults = () => ({
   high: {},
   pets: [],
   stats: { games: {}, totals: { playMs: 0, agentPlayMs: 0, gameCoins: 0, agentCoins: 0 } },
-  settings: { autoPause: true, bell: true },
+  settings: { autoPause: true, bell: true, theme: "nokia" },
 });
 const newGameStats = () => ({ plays: 0, ms: 0, coins: 0 });
 
@@ -69,6 +69,10 @@ export function createStore(file = SAVE_FILE) {
     },
     toggle(setting) {
       state.settings[setting] = !state.settings[setting];
+      this.save();
+    },
+    set(setting, value) {
+      state.settings[setting] = value;
       this.save();
     },
   };

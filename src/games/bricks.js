@@ -7,15 +7,22 @@ const ROWS = 3;
 const BRICK_W = 4;
 const COLS = IW / BRICK_W;
 const TOP = 1; // first brick row on screen
+const BASE_MS = 150; // the ball crosses the screen in ~1.5 s at first...
+const MIN_MS = 90; // ...and speeds up 1 ms per brick down to this
+const SERVE_TICKS = 8; // the ball waits on the paddle this long before each serve
 
 function create() {
-  const g = { score: 0, over: false, ms: 75 };
+  const g = { score: 0, over: false, ms: BASE_MS };
   const pad = createPaddle(7);
   let lives = 3;
   const wall = () => Array.from({ length: ROWS }, () => Array(COLS).fill(true));
   let bricks = wall();
   let ball;
-  const serve = () => (ball = { x: pad.x + (pad.width >> 1), y: IH - 2, vx: Math.random() < 0.5 ? -1 : 1, vy: -1 });
+  let wait = 0;
+  const serve = () => {
+    ball = { x: pad.x + (pad.width >> 1), y: IH - 2, vx: Math.random() < 0.5 ? -1 : 1, vy: -1 };
+    wait = SERVE_TICKS;
+  };
   serve();
 
   const brickAt = (x, y) => {
@@ -25,6 +32,7 @@ function create() {
   };
 
   g.tick = () => {
+    if (wait > 0) return void (wait--, (ball.x = pad.x + (pad.width >> 1))); // ride on the paddle
     let nx = ball.x + ball.vx;
     let ny = ball.y + ball.vy;
     if (nx < 0 || nx >= IW) (ball.vx = -ball.vx), (nx = ball.x + ball.vx);
@@ -34,6 +42,7 @@ function create() {
     if (hit) {
       bricks[hit[0]][hit[1]] = false;
       g.score++;
+      g.ms = Math.max(MIN_MS, BASE_MS - g.score);
       ball.vy = -ball.vy;
       ny = ball.y + ball.vy;
       if (bricks.every((r) => r.every((c) => !c))) bricks = wall();

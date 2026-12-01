@@ -7,11 +7,11 @@
 //   pause()?  pause from outside (optional)
 import { frame } from "./screen.js";
 
-export function createEngine({ write, statusLines }) {
+export function createEngine({ write, statusLines, theme = () => "nokia" }) {
   let scene = null;
   let timer = null;
 
-  const draw = () => scene && write(frame(scene.render(), scene.footer(), statusLines()));
+  const draw = () => scene && write(frame(scene.render(), scene.footer(), statusLines(), theme()));
   const schedule = () => {
     timer = setTimeout(() => {
       scene.tick();
