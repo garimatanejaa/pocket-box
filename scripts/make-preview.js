@@ -74,8 +74,12 @@ const ph = (panels[0].rows.length + 2) * LH + panels[0].foot.length * LH + 8;
 const W = PAD * 2 + pw * panels.length + GAP * (panels.length - 1);
 const H = PAD * 2 + ph;
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+// One <text> per run of non-space chars, placed at its own column: viewers that collapse
+// whitespace (ignoring xml:space) can't shift or stretch anything.
 const textLine = (str, x, y, fill) =>
-  `<text x="${x}" y="${y}" fill="${fill}" textLength="${str.length * CW}" lengthAdjust="spacingAndGlyphs">${esc(str)}</text>`;
+  [...str.matchAll(/[^ ]+/g)]
+    .map((m) => `<text x="${x + m.index * CW}" y="${y}" fill="${fill}" textLength="${m[0].length * CW}" lengthAdjust="spacingAndGlyphs">${esc(m[0])}</text>`)
+    .join("\n");
 
 const parts = panels.map(({ rows, foot }, p) => {
   const x0 = PAD + p * (pw + GAP);
