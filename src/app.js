@@ -32,7 +32,7 @@ export function startApp({ stdin = process.stdin, stdout = process.stdout } = {}
   store.save();
 
   const agent = createAgentWatcher();
-  const engine = createEngine({ write: (s) => stdout.write(s), statusLines: () => agent.lines() });
+  const engine = createEngine({ write: (s) => stdout.write(s), statusLines: () => agent.lines(), theme: () => store.state.settings.theme });
 
   // Agent coins pile up here until the pet screen shows them.
   let accrual = newAccrual(Date.now());

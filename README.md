@@ -40,7 +40,8 @@ Pet screen: `1`-`9` play a game · `g` game list with high scores · `t` stats �
 
 **Stats** (`t` on the pet screen or in the game list): plays, play time, best score and coins per game
 (`↑/↓` scroll), total play time (and how much of it an agent was working), coins from games vs. agents.
-Settings live there too: `a` auto-pause when an agent needs you (on), `b` bell (on). Saved in `~/.pocket-box.json`.
+Settings live there too: `a` auto-pause when an agent needs you (on), `b` bell (on), `c` colour theme
+(nokia, amber, ice, berry, paper, night). Saved in `~/.pocket-box.json`.
 
 **Agent coins**: while the box is open you get 1 coin per full minute that at least one agent is working
 (wall-clock, not per agent; max 30 an hour). The pet screen tells you: `+6 coins while claude coded`.

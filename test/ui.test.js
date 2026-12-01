@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { IW, IH } from "../src/config.js";
-import { frame } from "../src/screen.js";
+import { frame, THEMES, THEME_NAMES } from "../src/screen.js";
 import { createSession } from "../src/session.js";
 import { createStats } from "../src/scenes/stats.js";
 import { createHub } from "../src/scenes/hub.js";
@@ -19,6 +19,7 @@ const fakeStore = (state = migrate({})) => {
   const banks = [];
   return {
     state, banks, save() {}, high: () => 99999, toggle: (k) => (state.settings[k] = !state.settings[k]),
+    set: (k, v) => (state.settings[k] = v),
     gameStats: () => ({ plays: 999, ms: 100 * 3600000, coins: 99999 }),
     bank: (id, score, coins, t) => banks.push({ id, score, coins, ...t }),
   };
@@ -56,6 +57,13 @@ test("stats screen toggles settings and scrolls", () => {
   stats.key("a");
   stats.key("b");
   assert.match(text(), /auto-pause off {2}b bell off/);
+  assert.match(text(), /c theme nokia/);
+  for (const name of THEME_NAMES.slice(1)) {
+    stats.key("c");
+    assert.match(text(), new RegExp(`c theme ${name}`));
+  }
+  stats.key("c");
+  assert.equal(store.state.settings.theme, "nokia", "cycles back to the first theme");
   assert.match(text(), /Snake/);
   for (let i = 0; i < 9; i++) stats.key("\x1b[B");
   assert.doesNotMatch(text(), /Snake/);
@@ -122,4 +130,25 @@ test("only one box at a time", async () => {
   claim(file);
   release(file);
   assert.equal(fs.existsSync(file), false);
+});
+
+test("themes color the LCD; unknown names fall back to nokia", () => {
+  const g = [[..."x".repeat(IW)]];
+  for (const [name, t] of Object.entries(THEMES)) assert.ok(frame(g, [], [], name).includes(`\x1b[48;5;${t.bg}m`), name);
+  assert.equal(frame(g, [], [], "nope"), frame(g, [], [], "nokia"));
+});
+
+test("bricks: starts slow, waits before serving, speeds up gently", () => {
+  const bricks = byId("bricks").create();
+  assert.ok(bricks.ms >= 150);
+  const ballY = () => {
+    const grid = Array.from({ length: IH }, () => Array(IW).fill(" "));
+    bricks.render(grid);
+    return grid.findIndex((row) => row.includes("o"));
+  };
+  const y0 = ballY();
+  for (let i = 0; i < 7; i++) bricks.tick();
+  assert.equal(ballY(), y0, "ball rests on the paddle before the serve");
+  for (let i = 0; i < 2000 && !bricks.over; i++) bricks.tick();
+  assert.ok(bricks.ms >= 90, "never faster than 90 ms");
 });
