@@ -11,8 +11,14 @@ const defaults = () => ({
   high: {},
   pets: [],
   stats: { games: {}, totals: { playMs: 0, agentPlayMs: 0, gameCoins: 0, agentCoins: 0 } },
-  settings: { autoPause: true, bell: true, theme: "nokia" },
+  settings: { autoPause: true, bell: true, theme: "nokia", waterMins: 0, eyeMins: 0 },
+  care: { day: "", glasses: 0, breaks: 0, streak: 0, streakDay: "" },
 });
+const dayOf = (t) => new Date(t).toLocaleDateString("en-CA"); // local YYYY-MM-DD
+const yesterdayOf = (t) => {
+  const d = new Date(t);
+  return dayOf(new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1));
+};
 const newGameStats = () => ({ plays: 0, ms: 0, coins: 0 });
 
 // Any older (or partly broken) save -> current schema. Unknown fields are kept.
@@ -27,6 +33,7 @@ export function migrate(s) {
     pets: Array.isArray(s.pets) ? s.pets : [],
     stats: { games: { ...(s.stats?.games || {}) }, totals: { ...d.stats.totals, ...(s.stats?.totals || {}) } },
     settings: { ...d.settings, ...(s.settings || {}) },
+    care: { ...d.care, ...(s.care || {}) },
   };
 }
 
@@ -66,6 +73,24 @@ export function createStore(file = SAVE_FILE) {
       state.coins += coins;
       totals.agentCoins += coins;
       this.save();
+    },
+    // A finished water / eye-break reminder: pays coins, counts toward today and the streak.
+    care(kind, coins, now = Date.now()) {
+      const c = state.care;
+      const today = dayOf(now);
+      if (c.day !== today) Object.assign(c, { day: today, glasses: 0, breaks: 0 });
+      if (kind === "water") {
+        c.glasses++;
+        if (c.streakDay !== today) (c.streak = c.streakDay === yesterdayOf(now) ? c.streak + 1 : 1), (c.streakDay = today);
+      } else c.breaks++;
+      state.coins += coins;
+      this.save();
+    },
+    careToday(now = Date.now()) {
+      const c = state.care;
+      const today = dayOf(now);
+      const live = c.streakDay === today || c.streakDay === yesterdayOf(now);
+      return { glasses: c.day === today ? c.glasses : 0, breaks: c.day === today ? c.breaks : 0, streak: live ? c.streak : 0 };
     },
     toggle(setting) {
       state.settings[setting] = !state.settings[setting];

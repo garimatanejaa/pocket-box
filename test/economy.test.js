@@ -66,12 +66,12 @@ test("store: a 0.2.x save loads unchanged and gains stats + settings", () => {
   assert.equal(s.state.coins, 42);
   assert.deepEqual(s.state.high, old.high);
   assert.deepEqual(s.state.pets, old.pets);
-  assert.deepEqual(s.state.settings, { autoPause: true, bell: true, theme: "nokia" });
+  assert.deepEqual(s.state.settings, { autoPause: true, bell: true, theme: "nokia", waterMins: 0, eyeMins: 0 });
   assert.equal(s.high("snake"), 12);
   assert.deepEqual(s.gameStats("snake"), { plays: 0, ms: 0, coins: 0 });
   assert.equal(createStore(tmpFile("{broken")).state.coins, 3, "broken save -> defaults");
   assert.equal(createStore(tmpFile()).state.v, SCHEMA, "no save -> defaults");
-  assert.deepEqual(migrate({ settings: { bell: false } }).settings, { autoPause: true, bell: false, theme: "nokia" });
+  assert.deepEqual(migrate({ settings: { bell: false } }).settings, { autoPause: true, bell: false, theme: "nokia", waterMins: 0, eyeMins: 0 });
 });
 
 test("store: bank records per-game and total stats; settings toggle and persist", () => {

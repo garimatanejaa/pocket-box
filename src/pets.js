@@ -1,6 +1,7 @@
 // Pet rules (pure functions over the save state) and pet sprites.
 import { PETS } from "./config.js";
 import { pick } from "./util.js";
+import { SPRITES } from "./sprites.js";
 
 const DECAY_MS = PETS.decayMinutes * 60000;
 
@@ -53,20 +54,36 @@ export function adopt(state, now = Date.now()) {
   return `welcome ${p.name}!`;
 }
 
-const FACE = { happy: "^.^", ok: "o.o", sad: "T.T" };
-const ART = {
-  cat: (e) => ["/\\_/\\", `(${e})`, "> ^ <"],
-  blob: (e) => [" ___ ", `(${e})`, " ``` "],
-  bird: (e) => [" ,_, ", `(${e})>`, ' /"\\ '],
-  frog: (e) => [" @ @ ", `(${e})`, " /_\\ "],
-};
+// ---------- sprites ----------
+// Pixel art lives in sprites.js ('#'/'.' rows, 1 pixel per column, 2 pixel rows per text row).
+export const SPRITE_W = 20; // widest sprite (adult), in cells
+export const SPRITE_ROWS = 6; // tallest sprite (adult), in text rows
+const STAGES = ["baby", "teen", "adult"];
 
-export function sprite(p, blink) {
-  const mood = moodOf(p);
-  const e = blink && mood !== "sad" ? "-.-" : FACE[mood];
-  const stage = stageOf(p);
-  if (stage === 0) return ["", `(${e})`, ""];
-  const art = ART[p.type](e);
-  if (stage === 2) art[0] = "*" + art[0].trim() + "*";
-  return art;
+export function pixelsToRows(px) {
+  const rows = [];
+  for (let r = 0; r < px.length; r += 2) {
+    let line = "";
+    for (let c = 0; c < px[r].length; c++) {
+      const top = px[r][c] === "#";
+      const bot = px[r + 1]?.[c] === "#";
+      line += top && bot ? "█" : top ? "▀" : bot ? "▄" : " ";
+    }
+    rows.push(line);
+  }
+  return rows;
+}
+
+// Which frame to draw: an explicit state ("happy", "sad", "eat"), else mood + a 2-frame idle wiggle.
+export function frameName(p, tick = 0, state) {
+  if (state) return state;
+  if (moodOf(p) === "sad") return "sad";
+  return tick % 2 ? "idle2" : "idle";
+}
+
+// Text rows for a pet, bottom-aligned in SPRITE_ROWS rows so pets of every age stand on the same ground.
+export function spriteRows(p, tick = 0, state) {
+  const art = SPRITES[p.type]?.[STAGES[stageOf(p)]] ?? SPRITES.cat.baby;
+  const rows = pixelsToRows(art[frameName(p, tick, state)] ?? art.idle);
+  return [...Array(Math.max(0, SPRITE_ROWS - rows.length)).fill(""), ...rows];
 }
