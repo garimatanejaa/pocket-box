@@ -75,3 +75,27 @@ test("keys: arrow sequences stay whole", () => {
   assert.deepEqual(dirOf("\x1b[D"), [-1, 0]);
   assert.deepEqual(moveCursor({ x: 0, y: 0 }, "h", 3, 3), { x: 0, y: 0 });
 });
+
+test("chess: castling both ways, never through check, lost once the rook moves", async () => {
+  const { START: S, legalMoves: lm, applyMove: am, bestMove, levelOpts, LEVELS } = await import("../src/games/chess/engine.js");
+  const mk = (clear) => { const b = S.slice(); for (const i of clear) b[i] = "."; return b; };
+  const kingTo = (b, c = "w") => lm(b, c).filter((m) => m.from === (c === "w" ? 60 : 4)).map((m) => m.to).sort((a, z) => a - z);
+  const b = mk([57, 58, 59, 61, 62]);
+  assert.deepEqual(kingTo(b), [58, 59, 61, 62]);
+  const k = am(b, { from: 60, to: 62 });
+  assert.equal(k[62], "K"); assert.equal(k[61], "R"); assert.equal(k[63], "."); assert.equal(k.rights, "kq");
+  const q = am(b, { from: 60, to: 58 });
+  assert.equal(q[58], "K"); assert.equal(q[59], "R"); assert.equal(q[56], ".");
+  const hit = mk([57, 58, 59, 61, 62, 53]); hit[21] = "r"; // black rook eyes f1
+  assert.deepEqual(kingTo(hit), [58, 59], "no kingside castle through an attacked square");
+  assert.deepEqual(kingTo(am(am(b, { from: 63, to: 62 }), { from: 62, to: 63 })), [58, 59, 61], "rook moved: no kingside castle");
+  assert.deepEqual(kingTo(mk([1, 2, 3, 5, 6]), "b"), [2, 3, 5, 6]);
+  assert.deepEqual(LEVELS, [1, 5]);
+  // levels 2-5 find mate in one (fool's mate: ...Qh4#)
+  let fm = S;
+  for (const [f, t] of [[53, 45], [12, 28], [54, 38]]) fm = am(fm, { from: f, to: t });
+  for (let lv = 2; lv <= 5; lv++) {
+    const mv = bestMove(fm, "b", ...levelOpts(lv));
+    assert.deepEqual([mv.from, mv.to], [3, 39], `level ${lv} plays Qh4#`);
+  }
+});

@@ -3,9 +3,7 @@ import { REWARD } from "../../config.js";
 import { put } from "../../screen.js";
 import { isConfirm, moveCursor } from "../../keys.js";
 import { clamp } from "../../util.js";
-import { START, isWhite, legalMoves, applyMove, inCheck, bestMove, square } from "./engine.js";
-
-const LEVELS = [1, 3];
+import { START, isWhite, legalMoves, applyMove, inCheck, bestMove, levelOpts, LEVELS, square } from "./engine.js";
 
 // Outline glyphs for White (you), filled for Black. U+FE0E asks for text, not emoji,
 // so every piece stays one cell wide (♟ has an emoji form in some fonts).
@@ -46,7 +44,7 @@ function create() {
     if (turn !== "b") return;
     if (!thinking) return void ((thinking = true), (msg = "thinking...")); // show it for one frame
     thinking = false;
-    const m = bestMove(board, "b", level);
+    const m = bestMove(board, "b", ...levelOpts(level));
     if (m) (board = applyMove(board, m)), (msg = `black: ${square(m.from)}-${square(m.to)}`);
     turn = "w";
     settle();

@@ -41,7 +41,12 @@ Pet screen: `1`-`9` play a game · `g` game list with high scores · `t` stats �
 **Stats** (`t` on the pet screen or in the game list): plays, play time, best score and coins per game
 (`↑/↓` scroll), total play time (and how much of it an agent was working), coins from games vs. agents.
 Settings live there too: `a` auto-pause when an agent needs you (on), `b` bell (on), `c` colour theme
-(nokia, amber, ice, berry, paper, night). Saved in `~/.pocket-box.json`.
+(nokia, amber, ice, berry, paper, night), `w` water reminder (off, 15, 30, 45, 60, 90 min).
+Saved in `~/.pocket-box.json`.
+
+**Alerts**: when an agent needs you (or the water timer fires) the game pauses, the whole LCD blinks with a
+banner, the bell repeats every 5s, and the terminal title/notification say so. Any key dismisses it.
+The water timer counts while the box is open.
 
 **Agent coins**: while the box is open you get 1 coin per full minute that at least one agent is working
 (wall-clock, not per agent; max 30 an hour). The pet screen tells you: `+6 coins while claude coded`.
@@ -51,7 +56,7 @@ Settings live there too: `a` auto-pause when an agent needs you (on), `b` bell (
 | 1 | Snake       | arrows/wasd/hjkl, `p`/space pause                           | 1 per food               |
 | 2 | Catch       | ←/→ grab `o`, dodge `X`                                     | 1 per treat              |
 | 3 | Bricks      | ←/→ paddle                                                  | 1 per brick              |
-| 4 | Chess       | arrows cursor, enter pick/move, `c` cancel, `+/-` level 1-3 | win 10 · draw 3 · loss 1 |
+| 4 | Chess       | arrows cursor, enter pick/move, `c` cancel, `+/-` level 1-5, castling | win 10 · draw 3 · loss 1 |
 | 5 | Tetris      | ←/→ move, ↑/`x` rotate, ↓ soft drop, space hard drop, `p` pause | 1 per line           |
 | 6 | 2048        | arrows slide                                                | 1 per 200 points         |
 | 7 | Minesweeper | arrows, enter open (on a number: chord), `f` flag           | win 10, else 1 per 10 cells |

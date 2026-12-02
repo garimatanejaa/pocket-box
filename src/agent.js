@@ -166,6 +166,13 @@ export function createAgentWatcher(read = () => readSessions()) {
     lines: (now = Date.now()) => statusLines(sessions, flashes, now),
     // Name of an agent that is working right now, or null.
     working: () => sessions.find((s) => s.state === "working")?.agent ?? null,
+    // What the pets should react to: "done" / "needs" while that flash lasts, else null.
+    mood() {
+      const kinds = [...flashes.values()].map((f) => f.kind);
+      return kinds.includes("needs") ? "needs" : kinds.includes("done") ? "done" : null;
+    },
+    // Name of an agent waiting for you right now, or null.
+    needs: () => sessions.find((s) => s.state === "needs")?.agent ?? null,
   };
 }
 

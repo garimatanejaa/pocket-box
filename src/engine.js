@@ -6,12 +6,24 @@
 //   footer()  -> [line1, line2]
 //   pause()?  pause from outside (optional)
 import { frame } from "./screen.js";
+import { stamp } from "./alerts.js";
 
-export function createEngine({ write, statusLines, theme = () => "nokia" }) {
+export function createEngine({ write, statusLines, theme = () => "nokia", overlay = () => null }) {
   let scene = null;
   let timer = null;
 
-  const draw = () => scene && write(frame(scene.render(), scene.footer(), statusLines(), theme()));
+  let n = 0;
+  // overlay(): null, or { lines(n), flash, key(k) }: a banner over the scene that swallows keys.
+  const draw = () => {
+    if (!scene) return;
+    const o = overlay();
+    const g = scene.render();
+    if (o) {
+      n++;
+      stamp(g, o.lines(n));
+    }
+    write(frame(g, scene.footer(), statusLines(), theme(), !!o?.flash && n % 2 === 0));
+  };
   const schedule = () => {
     timer = setTimeout(() => {
       scene.tick();
@@ -29,7 +41,9 @@ export function createEngine({ write, statusLines, theme = () => "nokia" }) {
       draw();
     },
     key(k) {
-      scene.key(k);
+      const o = overlay();
+      if (o) o.key(k);
+      else scene.key(k);
       draw();
     },
     pause: () => scene?.pause?.(),

@@ -40,9 +40,10 @@ const RESET = "\x1b[0m";
 const FOOT_W = IW + 1; // footer text never wider than the box
 export const STATUS_ROWS = 2; // agent status lines under the footer: 12 + 2 + 2 = 16 rows in all
 
-export function frame(g, footer, status = [], theme = "nokia") {
+export function frame(g, footer, status = [], theme = "nokia", flash = false) {
   const t = THEMES[theme] || THEMES.nokia;
-  const LCD = `\x1b[48;5;${t.bg}m\x1b[38;5;${t.ink}m`;
+  // flash: swap ink and background so an alert blinks the whole LCD
+  const LCD = flash ? `\x1b[48;5;${t.ink}m\x1b[38;5;${t.bg}m` : `\x1b[48;5;${t.bg}m\x1b[38;5;${t.ink}m`;
   const DIM = `\x1b[38;5;${t.dim}m`;
   const dim = (s) => `${DIM} ${s.slice(0, FOOT_W)}${RESET}`;
   const lines = [

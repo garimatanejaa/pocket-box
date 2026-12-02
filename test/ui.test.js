@@ -19,7 +19,7 @@ const fakeStore = (state = migrate({})) => {
   const banks = [];
   return {
     state, banks, save() {}, high: () => 99999, toggle: (k) => (state.settings[k] = !state.settings[k]),
-    set: (k, v) => (state.settings[k] = v),
+    set: (k, v) => (state.settings[k] = v), careToday: () => ({ glasses: 0, breaks: 0, streak: 0 }),
     gameStats: () => ({ plays: 999, ms: 100 * 3600000, coins: 99999 }),
     bank: (id, score, coins, t) => banks.push({ id, score, coins, ...t }),
   };
@@ -57,10 +57,10 @@ test("stats screen toggles settings and scrolls", () => {
   stats.key("a");
   stats.key("b");
   assert.match(text(), /auto-pause off {2}b bell off/);
-  assert.match(text(), /c theme nokia/);
+  assert.match(text(), /c nokia w water off e eye off/);
   for (const name of THEME_NAMES.slice(1)) {
     stats.key("c");
-    assert.match(text(), new RegExp(`c theme ${name}`));
+    assert.match(text(), new RegExp(`c ${name} w`));
   }
   stats.key("c");
   assert.equal(store.state.settings.theme, "nokia", "cycles back to the first theme");
