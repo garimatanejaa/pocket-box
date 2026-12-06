@@ -62,6 +62,7 @@ The water timer counts while the box is open.
 | 7 | Minesweeper | arrows, enter open (on a number: chord), `f` flag           | win 10, else 1 per 10 cells |
 | 8 | Memory      | arrows, enter flip                                          | 1 per 3 points (3/pair − misses) |
 | 9 | Flappy      | ↑/space flap, `p` pause                                     | 1 per pipe               |
+| 0 | Pong        | arrows/wasd/hjkl, `p`/space pause                           | win 10 · loss 1          |
 
 Chess: you are White. No castling or en passant; pawns promote to queens.
 
