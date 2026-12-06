@@ -19,7 +19,8 @@ export const dirName = (k) => KEYMAP[k] || null;
 export const dirOf = (k) => DIRS[KEYMAP[k]] || null;
 export const isConfirm = (k) => k === "\r" || k === "\n" || k === " " || k === "e";
 export const isBack = (k) => k === "q" || k === "\x1b";
-export const digitOf = (k) => (k >= "1" && k <= "9" ? Number(k) - 1 : -1);
+// Number-key hotkeys: "1".."9" are games 0..8, "0" is the 10th (index 9). Single characters only.
+export const digitOf = (k) => (/^[0-9]$/.test(k) ? (Number(k) + 9) % 10 : -1);
 
 // Move a {x, y} cursor inside a w x h board; returns null if k isn't a direction.
 export function moveCursor(cur, k, w, h) {

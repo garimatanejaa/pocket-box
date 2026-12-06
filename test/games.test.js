@@ -36,7 +36,7 @@ for (const def of GAMES) {
   });
 }
 
-test("ids are unique and fit the 1-9 hotkeys", () => {
+test("ids are unique and fit the 1-9,0 hotkeys", () => {
   assert.equal(new Set(GAMES.map((g) => g.id)).size, GAMES.length);
-  assert.ok(GAMES.length <= 9);
+  assert.ok(GAMES.length <= 10);
 });
