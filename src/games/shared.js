@@ -1,21 +1,25 @@
 // Building blocks shared by more than one game.
-import { IW } from "../config.js";
+import { IW, IH } from "../config.js";
 import { dirOf } from "../keys.js";
 import { clamp } from "../util.js";
 
 export const ARROWS_HINT = "arrows/wasd move  p pause  q back";
 
-// Horizontal paddle along the bottom row (catch, bricks).
-export function createPaddle(width, step = 3) {
+// Paddle along one edge, centred at the start: catch, bricks (axis "x", along the bottom row)
+// and pong (axis "y", along a side column). It exposes `x` or `y` (its first cell) and moves
+// only on keys of its own axis.
+export function createPaddle(width, step = 3, axis = "x") {
+  const i = axis === "y" ? 1 : 0;
+  const max = (i ? IH : IW) - width;
   return {
-    x: (IW - width) >> 1,
+    [axis]: max >> 1,
     width,
     key(k) {
       const v = dirOf(k);
-      if (v && v[0]) this.x = clamp(this.x + v[0] * step, 0, IW - width);
+      if (v && v[i]) this[axis] = clamp(this[axis] + v[i] * step, 0, max);
     },
-    covers(x, slack = 0) {
-      return x >= this.x - slack && x < this.x + width + slack;
+    covers(p, slack = 0) {
+      return p >= this[axis] - slack && p < this[axis] + width + slack;
     },
   };
 }

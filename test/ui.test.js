@@ -152,3 +152,66 @@ test("bricks: starts slow, waits before serving, speeds up gently", () => {
   for (let i = 0; i < 2000 && !bricks.over; i++) bricks.tick();
   assert.ok(bricks.ms >= 90, "never faster than 90 ms");
 });
+
+// ---------- 10 games: hotkeys, footers, scrolling ----------
+
+const rows = (scene) => scene.render().map((r) => r.join(""));
+const noop = () => {};
+
+test("hub and menu: 0 plays the 10th game, 1-9 the same games as before", () => {
+  for (const make of [
+    (play) => createHub({ store: fakeStore(), games: GAMES, play, openMenu: noop, openStats: noop, quit: noop }),
+    (play) => createMenu({ store: fakeStore(), games: GAMES, play, back: noop, openStats: noop }),
+  ]) {
+    const played = [];
+    const scene = make((def) => played.push(def));
+    for (const k of "1234567890") scene.key(k);
+    assert.deepEqual(played, [...GAMES.slice(0, 9), GAMES[9]]);
+    assert.equal(GAMES[9].id, "pong");
+  }
+});
+
+test("hub and menu footers are literal and fit", () => {
+  const hub = createHub({ store: fakeStore(), games: GAMES, play: noop, openMenu: noop, openStats: noop, quit: noop });
+  const menu = createMenu({ store: fakeStore(), games: GAMES, play: noop, back: noop, openStats: noop });
+  assert.equal(hub.footer()[0], "1-9,0 play g games t stats q quit");
+  assert.equal(menu.footer()[1], "1-9,0 play  t stats  q back");
+  for (const line of [...hub.footer(), ...menu.footer()]) assert.ok(line.length <= FOOT_MAX, line);
+});
+
+test("menu scrolls: the selected row is always on screen, grid keeps its shape", () => {
+  const menu = createMenu({ store: fakeStore(), games: GAMES, play: noop, back: noop, openStats: noop });
+  for (let sel = 0; sel < 10; sel++) {
+    const g = menu.render();
+    assert.equal(g.length, IH);
+    for (const row of g) assert.equal(row.length, IW);
+    const lines = rows(menu);
+    assert.match(lines[0], /^GAMES/);
+    const marked = lines.filter((l) => l.startsWith(">"));
+    assert.equal(marked.length, 1, `selection ${sel} visible`);
+    assert.match(marked[0], new RegExp(`^>${(sel + 1) % 10} ${GAMES[sel].name}`));
+    menu.key("\x1b[B");
+  }
+});
+
+test("menu: 9 downs reach Pong (label 0, HI shown), up 9 times is back at the top", () => {
+  const store = { ...fakeStore(), high: (id) => (id === "pong" ? 7 : 3) };
+  const menu = createMenu({ store, games: GAMES, play: noop, back: noop, openStats: noop });
+  for (let i = 0; i < 9; i++) menu.key("\x1b[B");
+  const lines = rows(menu);
+  assert.match(lines.find((l) => l.startsWith(">")), /^>0 Pong +HI 7$/);
+  assert.equal(lines[9].startsWith(">0 Pong"), true, "Pong is the last row");
+  assert.doesNotMatch(lines.join("\n"), /Snake/);
+  for (let i = 0; i < 9; i++) menu.key("\x1b[A");
+  const top = rows(menu);
+  assert.match(top[1], /^>1 Snake/);
+  GAMES.slice(0, 9).forEach((def, i) => assert.match(top[i + 1], new RegExp(`^.${i + 1} ${def.name}`)));
+});
+
+test("stats screen: scrolled to the bottom, Pong is the last list row", () => {
+  const stats = createStats({ store: fakeStore(), games: GAMES, back: noop });
+  for (let i = 0; i < 20; i++) stats.key("\x1b[B");
+  const lines = rows(stats).map((l) => l.trimEnd());
+  assert.match(lines.filter((l) => /Pong|Flappy|Memory/.test(l)).at(-1), /Pong/);
+  assert.doesNotMatch(lines.join("\n"), /Snake/);
+});
