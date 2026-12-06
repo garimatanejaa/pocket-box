@@ -74,6 +74,6 @@ export function createHub({ store, games, play, openMenu, openStats, quit, takeT
       else if (state.pets.length > 1) center(g, state.pets.map((_, i) => (i === sel ? "(o)" : " o ")).join(""), 9);
       return g;
     },
-    footer: () => [`1-${games.length} play g games t stats q quit`, `f feed(${PETS.feedCost}c)  n adopt(${PETS.adoptCost}c)  </> pet`],
+    footer: () => ["1-9,0 play g games t stats q quit", `f feed(${PETS.feedCost}c)  n adopt(${PETS.adoptCost}c)  </> pet`],
   };
 }
